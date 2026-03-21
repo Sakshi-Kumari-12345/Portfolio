@@ -13,30 +13,54 @@ function About() {
           transition={{ duration: 0.8 }}
           style={{ marginTop: '5rem' }}
         >
-          <p style={{
-            color: '#ffffff',
-            fontWeight: 700,
-            marginBottom: '1rem',
-            letterSpacing: '2px',
+          <p className="font-mono" style={{
+            color: 'var(--accent-cyan)',
+            fontSize: '1rem',
+            marginBottom: '1.5rem',
+            letterSpacing: '3px',
             textTransform: 'uppercase',
-            display: 'inline-block',
-            padding: '0.4rem 1.2rem',
-            background: 'rgba(255, 255, 255, 0.05)',
-            borderRadius: '20px',
-            border: '1px solid rgba(255, 255, 255, 0.15)'
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.8rem',
+            padding: '0.5rem 1.5rem',
+            background: 'rgba(0, 242, 255, 0.05)',
+            border: '1px solid rgba(0, 242, 255, 0.2)',
+            boxShadow: '0 0 15px rgba(0, 242, 255, 0.1)',
+            borderRadius: '4px'
           }}>
-            Hi There, I'm
+            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--accent-cyan)', boxShadow: '0 0 10px var(--accent-cyan)' }} />
+            AVAILABLE FOR OPPORTUNITIES
           </p>
-          <h1 style={{ fontSize: '4rem', marginBottom: '1rem', lineHeight: 1.1 }}>
-            Sakshi{' '}
-            <span className="hero-name">
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            style={{ fontSize: 'clamp(4rem, 8vw, 7rem)', fontWeight: 900, marginBottom: '1.5rem', lineHeight: 0.9, textTransform: 'uppercase', letterSpacing: '-2px' }}
+          >
+            Sakshi<br/>
+            <motion.span 
+              animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+              style={{
+                backgroundImage: "linear-gradient(270deg, var(--accent-purple), var(--accent-pink), var(--accent-cyan), var(--accent-purple))",
+                backgroundSize: "300% auto",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+                color: "transparent",
+                display: "inline-block"
+              }}
+            >
               Kumari.
-            </span>
-          </h1>
-          <p style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', marginBottom: '2rem', maxWidth: '500px', lineHeight: 1.8 }}>
-            Aspiring <span style={{ color: '#fff', fontWeight: 600 }}>Full Stack Developer</span> specializing in the <span style={{ color: '#fff', fontWeight: 600 }}>MERN stack</span>, with a strong foundation in developing dynamic, scalable, and responsive <span style={{ color: '#fff', fontWeight: 600 }}>web applications</span>. I bring hands-on project experience in crafting intuitive <span style={{ color: '#fff', fontWeight: 600 }}>user interfaces</span>, building efficient <span style={{ color: '#fff', fontWeight: 600 }}>backend systems</span>, and managing <span style={{ color: '#fff', fontWeight: 600 }}>data-driven applications</span>.
-            <br /><br />
-            Driven by curiosity and a commitment to excellence, I continuously refine my skills in modern web technologies and best practices. My goal is to build innovative, high-performance solutions that deliver real value and exceptional user experiences.
+            </motion.span>
+          </motion.h1>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
+            <p className="font-mono" style={{ fontSize: '1.2rem', color: 'var(--text-primary)', margin: 0 }}>
+              MERN Stack Developer <span style={{ color: 'var(--text-secondary)' }}>_</span>
+            </p>
+          </div>
+          <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', marginBottom: '3rem', maxWidth: '540px', lineHeight: 1.8 }}>
+            Computer Science student specializing in building scalable MERN applications. Passionate about crafting elegant solutions to complex real-world problems.
           </p>
 
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
@@ -44,10 +68,12 @@ function About() {
               href="/Sakshi_CV3.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="secondary"
-              style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }}
+              className="secondary font-mono"
+              style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none', border: '1px solid var(--accent-cyan)', color: 'var(--accent-cyan)' }}
+              onMouseOver={(e) => e.currentTarget.style.boxShadow = '0 0 15px rgba(0, 242, 255, 0.3)'}
+              onMouseOut={(e) => e.currentTarget.style.boxShadow = 'none'}
             >
-              <FileText size={18} /> Resume
+              <FileText size={18} /> OPEN TO WORK
             </a>
           </div>
         </motion.div>
@@ -59,36 +85,54 @@ function About() {
             transition={{ duration: 0.8, delay: 0.2 }}
             style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}
           >
-            <div
-              className="glass"
+              <div
               style={{
-                width: '400px',
-                height: '400px',
-                borderRadius: '50%',
-                background: 'linear-gradient(145deg, rgba(99,102,241,0.2) 0%, rgba(168,85,247,0.2) 100%)',
+                width: '320px',
+                height: '440px',
+                borderRadius: '24px',
+                background: 'transparent',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                overflow: 'hidden',
-                boxShadow: '0 20px 40px rgba(0,0,0,0.3), 0 0 40px rgba(168,85,247,0.2)'
+                position: 'relative',
+                boxShadow: '0 20px 50px rgba(0, 242, 255, 0.15), 0 0 0 1px rgba(255,255,255,0.05)',
+                transition: 'transform 0.4s ease, box-shadow 0.4s ease'
+              }}
+              onMouseOver={(e) => {
+                e.currentTarget.style.transform = 'translateY(-10px)';
+                e.currentTarget.style.boxShadow = '0 30px 60px rgba(168, 85, 247, 0.25), 0 0 0 1px rgba(255,255,255,0.1)';
+              }}
+              onMouseOut={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 20px 50px rgba(0, 242, 255, 0.15), 0 0 0 1px rgba(255,255,255,0.05)';
               }}
             >
-              {/* Abstract decorative elements acting as a beautiful backdrop for the image */}
+              {/* Animated glowing border backdrop */}
               <div style={{
                 position: 'absolute', width: '200%', height: '200%',
-                background: 'conic-gradient(from 0deg, transparent, var(--accent-color), #a855f7, transparent 40%)',
-                animation: 'spin 6s linear infinite', opacity: 0.8
+                background: 'conic-gradient(from 0deg, transparent, var(--accent-cyan), var(--accent-pink), var(--accent-purple), transparent 40%)',
+                animation: 'spin 5s linear infinite', opacity: 1, filter: 'blur(20px)'
               }} />
 
-              {/* Profile Image (Looks for public/my photo.png) */}
+              {/* Profile Image Box */}
               <div style={{
-                position: 'absolute', inset: '4px', background: 'var(--bg-secondary)',
-                borderRadius: 'inherit', zIndex: 1, overflow: 'hidden'
+                position: 'absolute', inset: '3px', background: 'transparent',
+                borderRadius: '22px', zIndex: 1, overflow: 'hidden'
               }}>
                 <img
-                  src="/my photo.png"
+                  src="/my photo.jpeg"
                   alt="Sakshi Kumari"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 10%' }}
+                  style={{ 
+                    width: '100%', 
+                    height: '100%', 
+                    objectFit: 'cover', 
+                    objectPosition: 'center 10%', 
+                    transition: 'transform 0.5s ease',
+                    WebkitMaskImage: 'radial-gradient(circle at center, black 65%, transparent 100%)',
+                    maskImage: 'radial-gradient(circle at center, black 65%, transparent 100%)'
+                  }}
+                  onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
+                  onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
                   onError={(e) => {
                     e.target.onerror = null;
                     e.target.src = "https://ui-avatars.com/api/?name=Sakshi+Kumari&background=random&color=fff&size=400";

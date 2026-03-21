@@ -41,12 +41,8 @@ function Navbar() {
         boxShadow: isScrolled ? '0 10px 30px -10px rgba(0, 0, 0, 0.5)' : 'none'
       }}
     >
-      <a href="#" style={{ display: 'flex', alignItems: 'center' }}>
-        <img
-          src="/my photo.png"
-          alt="My Logo"
-          style={{ height: '40px', width: 'auto', borderRadius: '50%' }}
-        />
+      <a href="#" className="font-mono" style={{ display: 'flex', alignItems: 'center', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', border: '1px solid rgba(255,255,255,0.1)', padding: '0.4rem 0.8rem', borderRadius: '6px', background: 'rgba(255,255,255,0.02)' }}>
+        SAKSHI<span style={{ color: 'var(--accent-cyan)' }}>.dev</span>
       </a>
 
 
@@ -56,8 +52,8 @@ function Navbar() {
           <a
             key={link.name}
             href={link.href}
-            className="nav-link"
-            style={{ marginLeft: '2rem', fontSize: '1rem', fontWeight: 500, color: 'var(--text-primary)' }}
+            className="nav-link font-mono"
+            style={{ marginLeft: '2rem', fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '1px' }}
           >
             {link.name}
           </a>

@@ -1,15 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --bg-color: #0d0d0d;
-  --bg-secondary: #1a1a1a;
-  --text-primary: #f0f0f0;
-  --text-secondary: #b3b3b3;
-  --accent-color: #6366f1;
-  --accent-hover: #818cf8;
-  --glass-bg: rgba(26, 26, 26, 0.4);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glow-color: rgba(99, 102, 241, 0.15);
+  --bg-color: #060606;
+  --bg-secondary: #0a0a0a;
+  --text-primary: #ededed;
+  --text-secondary: #a1a1aa;
+  --accent-cyan: #00f2ff;
+  --accent-purple: #a855f7;
+  --accent-pink: #ec4899;
+  --accent-salmon: #f87171;
+  --accent-yellow: #fbbf24;
+  --glass-bg: rgba(10, 10, 10, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.05);
 }
 
 * {
@@ -21,9 +23,7 @@
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: var(--bg-color);
-  background-image: 
-    radial-gradient(ellipse at top left, rgba(99, 102, 241, 0.1), transparent 50%),
-    radial-gradient(ellipse at bottom right, rgba(168, 85, 247, 0.1), transparent 50%);
+  color: var(--text-primary);
   background-attachment: fixed;
   color: var(--text-primary);
   line-height: 1.7;
@@ -35,14 +35,14 @@ body {
 }
 
 a {
-  color: var(--accent-color);
+  color: var(--accent-cyan);
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
 a:hover {
-  color: var(--accent-hover);
-  text-shadow: 0 0 8px rgba(99, 102, 241, 0.5);
+  color: var(--accent-purple);
+  text-shadow: 0 0 8px rgba(168, 85, 247, 0.5);
 }
 
 .nav-link {
@@ -58,8 +58,8 @@ a:hover {
   height: 2px;
   bottom: -4px;
   left: 0;
-  background: linear-gradient(90deg, var(--accent-color), #a855f7);
-  transition: width 0.3s ease;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+  transition: width 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   border-radius: 2px;
 }
 
@@ -68,9 +68,30 @@ a:hover {
 }
 
 h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
   line-height: 1.2;
   margin-bottom: 1rem;
+}
+
+.font-mono {
+  font-family: 'Space Mono', monospace;
+}
+
+.stars-bg {
+  background-color: #080808;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.9), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.6), rgba(0,0,0,0)),
+    radial-gradient(3px 3px at 50px 160px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 90px 40px, rgba(255,255,255,0.7), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 130px 80px, rgba(255,255,255,0.9), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.5), rgba(0,0,0,0)),
+    radial-gradient(3px 3px at 190px 180px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 10px 190px, rgba(255,255,255,0.6), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 60px 10px, rgba(255,255,255,0.9), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 210px 110px, rgba(255,255,255,0.7), rgba(0,0,0,0));
+  background-size: 250px 250px;
 }
 
 /* Glassmorphism Utilities */
@@ -83,37 +104,28 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.02);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.015);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px; /* Sharper corners for modern look */
   padding: 2.5rem;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.2);
   position: relative;
   overflow: hidden;
 }
 
-.glass-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  border-radius: 20px;
-  padding: 2px;
-  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+.glass-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
 }
 
-.glass-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px var(--glow-color);
-  background: rgba(255, 255, 255, 0.03);
+@keyframes floatOrb {
+  0% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-30px) scale(1.1); }
+  100% { transform: translateY(0px) scale(1); }
 }
 
 /* Base Layout */
@@ -153,34 +165,33 @@ section {
 }
 
 button.primary {
-  background: linear-gradient(135deg, var(--accent-color), #a855f7);
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
   color: white;
   border: none;
   padding: 0.8rem 1.8rem;
-  border-radius: 10px;
+  border-radius: 6px;
+  font-family: 'Space Grotesk', sans-serif;
   font-weight: 600;
   letter-spacing: 0.5px;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+  box-shadow: 0 4px 15px rgba(0, 242, 255, 0.3);
 }
 button.primary:hover {
   transform: translateY(-3px) scale(1.02);
   box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
 }
 button.secondary {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(10px);
+  background: transparent;
   color: var(--text-primary);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   padding: 0.8rem 1.8rem;
-  border-radius: 10px;
+  border-radius: 6px;
+  font-family: 'Space Grotesk', sans-serif;
   font-weight: 600;
   letter-spacing: 0.5px;
   cursor: pointer;
   transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
 }
 button.secondary:hover {
   background: rgba(255, 255, 255, 0.08);

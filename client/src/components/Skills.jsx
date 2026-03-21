@@ -49,6 +49,13 @@ const skillsData = {
   "Tools": ["VS Code", "PyCharm", "Git", "GitHub", "Postman", "Figma", "Canva"]
 };
 
+const categoryColors = {
+  "Languages": "var(--accent-cyan)",
+  "Frameworks & Libraries": "var(--accent-salmon)",
+  "Databases": "var(--accent-yellow)",
+  "Tools": "var(--accent-purple)"
+};
+
 function Skills() {
   return (
     <section className="container">
@@ -56,22 +63,38 @@ function Skills() {
       {/* TRAINING SECTION */}
       <div id="training" style={{ minHeight: '100vh', paddingTop: '100px', margin: '0 auto', paddingBottom: '10rem', width: '100%' }}>
         <Reveal>
-          <h2 className="section-title" style={{ width: '100%', maxWidth: '1000px', margin: '0 auto 4rem auto', textAlign: 'left', display: 'block' }}>Training</h2>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', width: '100%', maxWidth: '1000px', margin: '0 auto 4rem auto' }}>
+            <span className="font-mono" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', padding: '0.3rem 0.8rem', borderRadius: '4px', color: 'var(--accent-cyan)' }}>01</span>
+            <div style={{ width: '2px', height: '40px', background: 'linear-gradient(to bottom, var(--accent-cyan), var(--accent-purple))' }} />
+            <h2 className="section-title" style={{ margin: 0, fontSize: 'clamp(2rem, 5vw, 3rem)', background: 'linear-gradient(90deg, var(--text-primary), var(--text-secondary))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+              Training
+            </h2>
+          </div>
 
           <div style={{ position: 'relative', maxWidth: '1000px', margin: '0 auto', width: '100%', paddingLeft: '2rem' }}>
             {/* Vertical line */}
             <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '2px', background: 'linear-gradient(to bottom, var(--accent-color), transparent)' }} />
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
-              <div style={{ position: 'relative', textAlign: 'left' }}>
+              <motion.div 
+                initial={{ opacity: 0, x: -50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5 }}
+                style={{ position: 'relative', textAlign: 'left' }}
+              >
                 {/* Timeline dot */}
-                <div style={{
-                  position: 'absolute', left: '-2.55rem', top: '0.2rem',
-                  width: '18px', height: '18px', borderRadius: '50%',
-                  background: 'var(--accent-color)',
-                  boxShadow: '0 0 10px var(--accent-color)',
-                  border: '3px solid var(--bg-color)'
-                }} />
+                <motion.div 
+                  whileHover={{ scale: 1.5, boxShadow: '0 0 15px var(--accent-color)' }}
+                  style={{
+                    position: 'absolute', left: '-2.55rem', top: '0.2rem',
+                    width: '18px', height: '18px', borderRadius: '50%',
+                    background: 'var(--accent-color)',
+                    boxShadow: '0 0 10px var(--accent-color)',
+                    border: '3px solid var(--bg-color)',
+                    cursor: 'pointer'
+                  }} 
+                />
 
                 <h3 style={{ fontSize: '1.8rem', color: 'var(--text-primary)', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.8rem', margin: '0 0 1rem 0' }}>
                   <BookOpen size={24} color="var(--accent-color)" /> Data Structure and Algorithm
@@ -84,7 +107,7 @@ function Skills() {
 
                   Developed an interactive Stack and Queue Visualizer to demonstrate practical understanding of fundamental data structures.
                 </p>
-              </div>
+              </motion.div>
             </div>
           </div>
         </Reveal>
@@ -93,18 +116,33 @@ function Skills() {
       {/* SKILLS SECTION */}
       <div id="skills" style={{ minHeight: '100vh', paddingTop: '100px', marginTop: '-100px', paddingBottom: '10rem', width: '100%' }}>
         <Reveal>
-          <h2 className="section-title" style={{ width: '100%', maxWidth: '1000px', margin: '0 auto 4rem auto', textAlign: 'left', display: 'block' }}>Technical Skills</h2>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', width: '100%', maxWidth: '1000px', margin: '0 auto 4rem auto' }}>
+            <span className="font-mono" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', padding: '0.3rem 0.8rem', borderRadius: '4px', color: 'var(--accent-cyan)' }}>02</span>
+            <div style={{ width: '2px', height: '40px', background: 'linear-gradient(to bottom, var(--accent-cyan), var(--accent-purple))' }} />
+            <h2 className="section-title" style={{ margin: 0, fontSize: 'clamp(2rem, 5vw, 3rem)', background: 'linear-gradient(90deg, var(--text-primary), var(--text-secondary))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+              Technical Skills
+            </h2>
+          </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem', width: '100%', maxWidth: '800px', margin: '0 auto' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', width: '100%', maxWidth: '1000px', margin: '0 auto' }}>
             {Object.entries(skillsData).map(([category, skills]) => (
-              <div key={category} className="glass-card" style={{ textAlign: 'left', padding: '1.5rem 2rem' }}>
+              <motion.div 
+                key={category} 
+                className="glass-card" 
+                style={{ 
+                  textAlign: 'left', 
+                  padding: '2rem',
+                  borderTop: `2px solid ${categoryColors[category] || 'var(--glass-border)'}`,
+                  background: 'rgba(10, 10, 10, 0.5)'
+                }}
+              >
 
-                <h3 style={{
-                  color: 'var(--text-secondary)',
-                  fontSize: '1.5rem',
+                <h3 className="font-mono" style={{
+                  color: categoryColors[category] || 'var(--text-secondary)',
+                  fontSize: '1rem',
                   marginBottom: '1.5rem',
                   textTransform: 'uppercase',
-                  letterSpacing: '1px'
+                  letterSpacing: '2px'
                 }}>
                   {category}
                 </h3>
@@ -116,33 +154,32 @@ function Skills() {
                     return (
                       <motion.div
                         key={skill}
-                        title={skill}
-                        whileHover={{ scale: 1.1, y: -4 }}
-                        whileTap={{ scale: 0.95 }}
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 10 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.3, delay: index * 0.1 }}
+                        transition={{ duration: 0.3, delay: index * 0.05 }}
+                        whileHover={{ scale: 1.05, borderColor: categoryColors[category] || 'var(--accent-cyan)', color: 'var(--text-primary)' }}
+                        className="font-mono"
                         style={{
-                          background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.1) 100%)',
-                          border: '1px solid rgba(99, 102, 241, 0.2)',
-                          color: 'var(--text-primary)',
-                          padding: '1.5rem',
-                          borderRadius: '20px',
+                          background: 'rgba(255, 255, 255, 0.02)',
+                          border: '1px solid rgba(255, 255, 255, 0.1)',
+                          color: 'var(--text-secondary)',
+                          padding: '0.6rem 1.2rem',
+                          borderRadius: '4px',
                           display: 'flex',
                           alignItems: 'center',
-                          justifyContent: 'center',
-                          cursor: 'pointer',
-                          boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)'
+                          gap: '0.5rem',
+                          fontSize: '0.95rem',
+                          cursor: 'default',
                         }}
                       >
-                        {Icon && <Icon size={45} />}
+                        {skill}
                       </motion.div>
                     );
                   })}
                 </div>
 
-              </div>
+              </motion.div>
             ))}
           </div>
         </Reveal>

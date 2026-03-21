@@ -1,62 +1,172 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Reveal from './Reveal';
+import { motion } from 'framer-motion';
 import { Mail, Github, Linkedin } from 'lucide-react';
 
 function Contact() {
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+
   return (
     <section id="contact" className="container" style={{ paddingBottom: '2rem' }}>
       <Reveal>
         <div
-          className="glass-card"
+          onMouseMove={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            setMousePos({
+              x: e.clientX - rect.left,
+              y: e.clientY - rect.top
+            });
+          }}
           style={{
-            maxWidth: '600px', margin: '0 auto', textAlign: 'center',
-            background: 'linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(99,102,241,0.05) 100%)'
+            maxWidth: '650px',
+            margin: '0 auto',
+            textAlign: 'center',
+            padding: '3rem 2rem',
+            borderRadius: '20px',
+            position: 'relative',
+            overflow: 'hidden',
+            background: 'rgba(10, 10, 20, 0.6)',
+            backdropFilter: 'blur(15px)',
+            border: '1px solid rgba(139,92,246,0.5)',
+
+            /* 🔥 Animated Glow */
+            boxShadow: `
+              0 0 20px rgba(99,102,241,0.5),
+              0 0 40px rgba(168,85,247,0.3)
+            `
           }}
         >
-          <h2 style={{ fontSize: '3.5rem', marginBottom: '1rem', color: 'var(--text-primary)', fontWeight: 600 }}>
+
+          {/* 💡 Mouse Glow Effect */}
+          <div
+            style={{
+              position: 'absolute',
+              top: mousePos.y - 100,
+              left: mousePos.x - 100,
+              width: '200px',
+              height: '200px',
+              background: 'radial-gradient(circle, rgba(139,92,246,0.25), transparent 70%)',
+              pointerEvents: 'none',
+              transition: '0.1s ease'
+            }}
+          />
+
+          {/* ✨ Heading */}
+          <motion.h2
+            initial={{ opacity: 0, y: -20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            style={{
+              fontSize: '3rem',
+              marginBottom: '1rem',
+              color: 'white',
+              fontWeight: 700
+            }}
+          >
             Let's Connect
-          </h2>
-          <p style={{ color: 'var(--text-secondary)', marginBottom: '2.5rem', fontSize: '1.1rem' }}>
-            I'm currently seeking new opportunities where I can contribute to exciting projects and grow as a developer. Feel free to reach out!
+          </motion.h2>
+
+          <p style={{
+            color: '#aaa',
+            marginBottom: '2.5rem',
+            fontSize: '1.1rem'
+          }}>
+            I'm currently seeking new opportunities where I can contribute to exciting projects and grow as a developer.
           </p>
 
-          <a
+          {/* 🚀 CTA BUTTON */}
+          <motion.a
             href="mailto:sakhshi.kumari5202@gmail.com"
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
-              background: 'var(--accent-color)', color: 'white',
-              padding: '1rem 2rem', borderRadius: '8px',
-              fontWeight: 600, fontSize: '1.1rem', marginBottom: '3rem',
-              transition: 'transform 0.2s', boxShadow: '0 4px 14px rgba(99, 102, 241, 0.4)'
+            whileHover={{
+              scale: 1.08,
+              boxShadow: '0 0 25px rgba(99,102,241,0.8)'
             }}
-            onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-3px)'}
-            onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}
+            whileTap={{ scale: 0.95 }}
+            animate={{
+              boxShadow: [
+                '0 0 10px rgba(99,102,241,0.5)',
+                '0 0 25px rgba(168,85,247,0.8)',
+                '0 0 10px rgba(99,102,241,0.5)'
+              ]
+            }}
+            transition={{
+              duration: 2,
+              repeat: Infinity
+            }}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.6rem',
+              background: 'linear-gradient(135deg, #6366f1, #a855f7)',
+              color: 'white',
+              padding: '1rem 2.2rem',
+              borderRadius: '10px',
+              fontWeight: 600,
+              fontSize: '1.1rem',
+              marginBottom: '3rem'
+            }}
           >
             <Mail size={20} /> Say Hello
-          </a>
+          </motion.a>
 
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '2rem' }}>
-            <a
+          {/* 🌐 SOCIAL ICONS */}
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '2.5rem' }}>
+
+            {/* GitHub */}
+            <motion.a
               href="https://github.com/sakshi-kumari-12345"
-              target="_blank" rel="noreferrer"
-              style={{ color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}
-              onMouseOver={(e) => e.currentTarget.style.color = 'var(--accent-color)'}
-              onMouseOut={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}
+              target="_blank"
+              rel="noreferrer"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{
+                y: -8,
+                scale: 1.1,
+                color: '#a855f7',
+                filter: 'drop-shadow(0 0 10px #a855f7)'
+              }}
+              transition={{ delay: 0.2 }}
+              style={{
+                color: '#aaa',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '0.5rem',
+                cursor: 'pointer'
+              }}
             >
-              <Github size={28} />
+              <Github size={30} />
               <span style={{ fontSize: '0.85rem' }}>GitHub</span>
-            </a>
-            <a
+            </motion.a>
+
+            {/* LinkedIn */}
+            <motion.a
               href="https://linkedin.com/in/sakshikumari005"
-              target="_blank" rel="noreferrer"
-              style={{ color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}
-              onMouseOver={(e) => e.currentTarget.style.color = '#0077b5'} /* LinkedIn Blue */
-              onMouseOut={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}
+              target="_blank"
+              rel="noreferrer"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{
+                y: -8,
+                scale: 1.1,
+                color: '#0077b5',
+                filter: 'drop-shadow(0 0 10px #0077b5)'
+              }}
+              transition={{ delay: 0.3 }}
+              style={{
+                color: '#aaa',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '0.5rem',
+                cursor: 'pointer'
+              }}
             >
-              <Linkedin size={28} />
+              <Linkedin size={30} />
               <span style={{ fontSize: '0.85rem' }}>LinkedIn</span>
-            </a>
+            </motion.a>
+
           </div>
+
         </div>
       </Reveal>
     </section>
