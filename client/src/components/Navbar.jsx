@@ -6,7 +6,6 @@ const navLinks = [
   { name: 'Training', href: '#training' },
   { name: 'Skills', href: '#skills' },
   { name: 'Projects', href: '#projects' },
-  { name: 'Research Paper', href: '#research' },
   { name: 'Achievements', href: '#achievements' },
   { name: 'Certifications', href: '#certifications' },
   { name: 'Education', href: '#education' },
