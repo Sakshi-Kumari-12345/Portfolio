@@ -60,59 +60,133 @@ function Skills() {
   return (
     <section className="container">
 
-      {/* TRAINING SECTION */}
-      <div id="training" style={{ minHeight: '100vh', paddingTop: '100px', margin: '0 auto', paddingBottom: '10rem', width: '100%' }}>
-        <Reveal>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', width: '100%', maxWidth: '1000px', margin: '0 auto 4rem auto' }}>
-            <span className="font-mono" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', padding: '0.3rem 0.8rem', borderRadius: '4px', color: 'var(--accent-cyan)' }}>01</span>
-            <div style={{ width: '2px', height: '40px', background: 'linear-gradient(to bottom, var(--accent-cyan), var(--accent-purple))' }} />
-            <h2 className="section-title" style={{ margin: 0, fontSize: 'clamp(2rem, 5vw, 3rem)', background: 'linear-gradient(90deg, var(--text-primary), var(--text-secondary))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-              Training
-            </h2>
+     {/* TRAINING SECTION */}
+<div id="training" style={{ minHeight: '100vh', paddingTop: '100px', margin: '0 auto', paddingBottom: '10rem', width: '100%' }}>
+  <Reveal>
+
+    {/* Header */}
+    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', width: '100%', maxWidth: '1100px', margin: '0 auto 4rem auto' }}>
+      <span className="font-mono" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', padding: '0.3rem 0.8rem', borderRadius: '4px', color: 'var(--accent-cyan)' }}>
+        01
+      </span>
+
+      <div style={{ width: '2px', height: '40px', background: 'linear-gradient(to bottom, var(--accent-cyan), var(--accent-purple))' }} />
+
+      <h2 className="section-title" style={{
+        margin: 0,
+        fontSize: 'clamp(2rem, 5vw, 3rem)',
+        background: 'linear-gradient(90deg, var(--text-primary), var(--text-secondary))',
+        WebkitBackgroundClip: 'text',
+        WebkitTextFillColor: 'transparent'
+      }}>
+        Training
+      </h2>
+    </div>
+
+    {/* Timeline */}
+    <div style={{ position: 'relative', maxWidth: '1100px', margin: '0 auto', width: '100%', paddingLeft: '2rem' }}>
+
+      {/* Vertical line */}
+      <div style={{
+        position: 'absolute',
+        left: 0,
+        top: 0,
+        bottom: 0,
+        width: '2px',
+        background: 'linear-gradient(to bottom, var(--accent-color), transparent)'
+      }} />
+
+      <motion.div
+        initial={{ opacity: 0, x: -50 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        style={{ position: 'relative' }}
+      >
+
+        {/* Timeline dot */}
+        <motion.div
+          whileHover={{ scale: 1.5, boxShadow: '0 0 20px var(--accent-color)' }}
+          style={{
+            position: 'absolute',
+            left: '-2.55rem',
+            top: '0.2rem',
+            width: '18px',
+            height: '18px',
+            borderRadius: '50%',
+            background: 'var(--accent-color)',
+            boxShadow: '0 0 15px var(--accent-color)',
+            border: '3px solid var(--bg-color)'
+          }}
+        />
+
+        {/* 🔥 MAIN CARD */}
+        <div
+          style={{
+            display: 'flex',
+            gap: '2rem',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            padding: '2.5rem',
+            minHeight: '300px',
+            background: 'rgba(255,255,255,0.05)',
+            borderRadius: '20px',
+            border: '1px solid rgba(255,255,255,0.1)',
+            boxShadow: `
+              0 0 10px rgba(139,92,246,0.4),
+              0 0 30px rgba(139,92,246,0.3),
+              0 0 80px rgba(139,92,246,0.2)
+            `,
+            backdropFilter: 'blur(15px)',
+            transition: 'all 0.3s ease'
+          }}
+        >
+
+          {/* Image */}
+          <img
+            src="/Summer_Training.png"
+            alt="Summer Training"
+            style={{
+              width: '280px',
+              borderRadius: '14px',
+              objectFit: 'cover',
+              boxShadow: '0 0 30px rgba(139,92,246,0.5)'
+            }}
+          />
+
+          {/* Content */}
+          <div style={{ flex: 1 }}>
+            <h3 style={{
+              fontSize: '1.9rem',
+              color: 'var(--text-primary)',
+              marginBottom: '1rem',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.8rem'
+            }}>
+              <BookOpen size={26} color="var(--accent-color)" />
+              Data Structure and Algorithm
+            </h3>
+
+            <p style={{
+              color: 'var(--text-secondary)',
+              lineHeight: 1.7,
+              fontSize: '1.25rem',
+              whiteSpace: 'pre-line'
+            }}>
+              Learned core concepts of Data Structures and Algorithms, including arrays, recursion, dynamic programming, graphs, stacks, and queues.
+
+              Strengthened problem-solving skills by implementing complex algorithms and optimizing solutions for better efficiency.
+
+              Developed an interactive Stack and Queue Visualizer to demonstrate practical understanding of fundamental data structures.
+            </p>
           </div>
+        </div>
 
-          <div style={{ position: 'relative', maxWidth: '1000px', margin: '0 auto', width: '100%', paddingLeft: '2rem' }}>
-            {/* Vertical line */}
-            <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '2px', background: 'linear-gradient(to bottom, var(--accent-color), transparent)' }} />
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
-              <motion.div 
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5 }}
-                style={{ position: 'relative', textAlign: 'left' }}
-              >
-                {/* Timeline dot */}
-                <motion.div 
-                  whileHover={{ scale: 1.5, boxShadow: '0 0 15px var(--accent-color)' }}
-                  style={{
-                    position: 'absolute', left: '-2.55rem', top: '0.2rem',
-                    width: '18px', height: '18px', borderRadius: '50%',
-                    background: 'var(--accent-color)',
-                    boxShadow: '0 0 10px var(--accent-color)',
-                    border: '3px solid var(--bg-color)',
-                    cursor: 'pointer'
-                  }} 
-                />
-
-                <h3 style={{ fontSize: '1.8rem', color: 'var(--text-primary)', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.8rem', margin: '0 0 1rem 0' }}>
-                  <BookOpen size={24} color="var(--accent-color)" /> Data Structure and Algorithm
-                </h3>
-
-                <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.6, fontSize: '1.25rem', whiteSpace: 'pre-line' }}>
-                  Learned core concepts of Data Structures and Algorithms, including arrays, recursion, dynamic programming, graphs, stacks, and queues.
-
-                  Strengthened problem-solving skills by implementing complex algorithms and optimizing solutions for better efficiency.
-
-                  Developed an interactive Stack and Queue Visualizer to demonstrate practical understanding of fundamental data structures.
-                </p>
-              </motion.div>
-            </div>
-          </div>
-        </Reveal>
-      </div>
-
+      </motion.div>
+    </div>
+  </Reveal>
+</div>
       {/* SKILLS SECTION */}
       <div id="skills" style={{ minHeight: '100vh', paddingTop: '100px', marginTop: '-100px', paddingBottom: '10rem', width: '100%' }}>
         <Reveal>
